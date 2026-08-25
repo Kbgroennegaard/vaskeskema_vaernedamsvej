@@ -1,0 +1,22 @@
+{
+  "name": "Vaskeskema – AB Værnedamsvej 11",
+  "short_name": "Vaskeskema",
+  "description": "Booking system for vaskekælder",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EEF8FC",
+  "theme_color": "#5BB8D4",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/vaskeskema-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/vaskeskema-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
