@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { APARTMENTS, HOURS, DAYS, DAY_LABELS, MONTH_NAMES, MAX_BOOKINGS_PER_DAY } from '@/lib/types';
-import { getCurrentWeek, getWeekDates, isDateInPast } from '@/lib/utils';
+import { getCurrentWeek, getWeekDates, isDateInPast, formatWeek } from '@/lib/utils';
 import styles from './page.module.css';
 
 interface WeekData { [key: string]: string; }
@@ -253,8 +253,8 @@ export default function Home() {
         <div className={styles.headerActions}>
           <div className={styles.weekNav}>
             <button onClick={() => setCurrentWeek(w => Math.max(1, w-1))} disabled={currentWeek <= 1}>‹</button>
-            <div className={styles.weekDisplay}>Uge {currentWeek}</div>
-            <button onClick={() => setCurrentWeek(w => Math.min(52, w+1))} disabled={currentWeek >= 52}>›</button>
+            <div className={styles.weekDisplay}>{formatWeek(currentWeek)}</div>
+            <button onClick={() => setCurrentWeek(w => w+1)}>›</button>
           </div>
           <button onClick={() => setShowSettings(!showSettings)} className={styles.settingsBtn} title="Indstillinger">⚙️</button>
           <button onClick={handleLogout} className={styles.logoutBtn}>Log ud</button>
