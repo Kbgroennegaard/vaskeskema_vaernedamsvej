@@ -6,8 +6,13 @@ import nodemailer from 'nodemailer';
 
 export const dynamic = 'force-dynamic';
 
-function getTodayDayIndex(): number {
-  const day = new Date().getDay();
+// Serveren kører i UTC, så vi regner om til dansk tid
+function getDanishNow(): Date {
+  return new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Copenhagen' }));
+}
+
+function getTodayDayIndex(now: Date): number {
+  const day = now.getDay();
   return day === 0 ? 6 : day - 1;
 }
 
@@ -50,9 +55,9 @@ async function sendEmailNotification(email: string, apartment: string, dayLabel:
 
 export async function GET(request: NextRequest) {
   try {
-    const now = new Date();
-    const currentWeek = getCurrentWeek();
-    const todayIndex = getTodayDayIndex();
+    const now = getDanishNow();
+    const currentWeek = getCurrentWeek(now);
+    const todayIndex = getTodayDayIndex(now);
     const currentHour = now.getHours();
     const currentMinute = now.getMinutes();
 
