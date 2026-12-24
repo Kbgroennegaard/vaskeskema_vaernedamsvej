@@ -1,3 +1,5 @@
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 // Uge-indeks 1 = ISO-uge 1 i 2026 (mandag 29. december 2025).
 // Indekset tæller bare videre: 53 = uge 53 2026, 54 = uge 1 2027 osv.
 const BASE_YEAR = 2025;
