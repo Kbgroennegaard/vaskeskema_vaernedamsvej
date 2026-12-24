@@ -6,8 +6,7 @@ const BASE_YEAR = 2025;
 const BASE_MONTH = 11;
 const BASE_DAY = 29;
 
-export function getCurrentWeek(): number {
-  const now = new Date();
+export function getCurrentWeek(now: Date = new Date()): number {
   const dayNr = (now.getDay() + 6) % 7;
   const monday = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() - dayNr);
   const base = Date.UTC(BASE_YEAR, BASE_MONTH, BASE_DAY);
