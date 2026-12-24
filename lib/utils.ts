@@ -1,10 +1,13 @@
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 // Uge-indeks 1 = ISO-uge 1 i 2026 (mandag 29. december 2025).
 // Indekset tæller bare videre: 53 = uge 53 2026, 54 = uge 1 2027 osv.
 const BASE_YEAR = 2025;
 const BASE_MONTH = 11;
 const BASE_DAY = 29;
 
-export function getCurrentWeek(now: Date = new Date()): number {
+export function getCurrentWeek(): number {
+  const now = new Date();
   const dayNr = (now.getDay() + 6) % 7;
   const monday = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() - dayNr);
   const base = Date.UTC(BASE_YEAR, BASE_MONTH, BASE_DAY);
