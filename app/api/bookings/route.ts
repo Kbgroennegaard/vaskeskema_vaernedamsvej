@@ -6,7 +6,7 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const week = parseInt(searchParams.get('week') || '0');
 
-    if (!week || week < 1 || week > 52) {
+    if (!week || week < 1 || week > 2000) {
       return NextResponse.json({ error: 'Ugyldigt ugenummer' }, { status: 400 });
     }
 
